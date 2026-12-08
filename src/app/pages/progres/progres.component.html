@@ -1,1 +1,34 @@
-<p>progres </p>
+@if (cargando()) {
+  <p class="loading" role="status">Carregant progrés…</p>
+} @else if (error(); as missatge) {
+  <div class="error-banner-mini" role="alert">
+    <p>{{ missatge }}</p>
+    <button type="button" (click)="reintentar()">Reintentar</button>
+  </div>
+} @else {
+  <h2>El teu progrés</h2>
+
+  <div class="kpis">
+    <div class="kpi">
+      <span class="kpi-num">{{ totalSesiones() }}</span>
+      <span class="kpi-label">sessions</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-num">{{ totalMinutos() }}</span>
+      <span class="kpi-label">minuts totals</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-num">{{ destacados() }}</span>
+      <span class="kpi-label">destacades</span>
+    </div>
+  </div>
+
+  <h3>Sessions per categoria</h3>
+  <ul class="categorias">
+    @for (fila of porCategoria(); track fila.categoria) {
+      <li>
+        <strong>{{ fila.categoria }}</strong>: {{ fila.sesiones }} session{{ fila.sesiones !== 1 ? 's' : '' }}
+      </li>
+    }
+  </ul>
+}
