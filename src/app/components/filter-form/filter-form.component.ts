@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal, Output, EventEmitter  } from '@angular/core';
+import { Component, OnInit, inject, signal, Input, Output, EventEmitter  } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { resultadoExisteValidator } from '../../validators/resultado-existe.validator';
 import { EntrenamientoService } from '../../services/entrenamiento.service';
@@ -23,6 +23,9 @@ export class FilterForm implements OnInit {
   @Output() filterChange = new EventEmitter<FiltroEntrenamientos>();
   @Output() resetChange = new EventEmitter<void>();
   
+  /** Valores iniciales que vienen de la URL (queryParams de la página). */
+  @Input() inicial?: FiltroEntrenamientos;
+  
   // ---- Formulario reactivo ----
   readonly form = new FormGroup({
     texto: new FormControl('', {
@@ -38,7 +41,11 @@ export class FilterForm implements OnInit {
 
   ngOnInit(): void {
     this.cargarHistorial();
-
+    
+    // Restaurar la búsqueda que vino en la URL (?q=...&categoria=...)
+    if (this.inicial) {
+      this.form.setValue({ texto: this.inicial.text, categoria: this.inicial.categoria });
+    }
     // Cada vez que el estado del formulario se recalcula y queda VÁLIDO,
     // emitimos los criterios hacia el componente padre (App).
     // (Las validaciones asíncronas ya llevan su debounce de 350 ms.)

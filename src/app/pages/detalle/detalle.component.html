@@ -1,1 +1,43 @@
-<p>detalle de entrenamiento</p>
+<button type="button" class="btn-volver" (click)="volverAlListado()">
+  ← Tornar al llistat
+</button>
+
+@if (cargando()) {
+  <p class="loading" role="status">Carregant detall…</p>
+} @else if (entrenamiento(); as e) {
+  <!-- Barra de pestanyes (rol de tabs para accesibilidad) -->
+  <div class="tabs" role="tablist">
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="tab() === 'resum'"
+      [class.activa]="tab() === 'resum'"
+      (click)="cambiarTab('resum')"
+    >
+      Resum
+    </button>
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="tab() === 'series'"
+      [class.activa]="tab() === 'series'"
+      (click)="cambiarTab('series')"
+    >
+      Sèries
+    </button>
+  </div>
+
+  <!-- Contenido según la pestaña activa, dictada por la URL -->
+  @if (tab() === 'resum') {
+    <app-entrenamiento-card [entrenamiento]="e" />
+  } @else {
+    <div class="panel-series">
+      <h3>Sèries i càrregues</h3>
+      <p>Aquí es mostrarien les sèries de l'entrenament "{{ e.titulo }}".</p>
+    </div>
+  }
+} @else {
+  <div class="empty-state" role="alert">
+    <p>No s'ha trobat l'entrenament #{{ id }}.</p>
+  </div>
+}

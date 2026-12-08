@@ -1,24 +1,34 @@
 import { Component, signal, computed, inject, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router'; 
 import { EntrenamientoList } from '../../components/entrenamiento-list/entrenamiento-list.component';
-import { EntrenamientoCard } from '../../components/entrenamiento-card/entrenamiento-card.component';
 import { FilterForm } from '../../components/filter-form/filter-form.component';
 import { EntrenamientoService, NuevoEntrenamiento } from '../../services/entrenamiento.service';
-import { Entrenamiento } from '../../models/entrenamiento.model';
+import { Entrenamiento } from '../../models/entrenamiento.model'; 
 import { FiltroEntrenamientos } from '../../models/filtro.model';
 
 @Component({
-  imports: [EntrenamientoList, EntrenamientoCard, FilterForm],
+  imports: [EntrenamientoList, FilterForm],
   selector: 'app-entrenamientos',
   templateUrl: './entrenamientos.component.html',
   styleUrl: './entrenamientos.component.scss',
   standalone: true,
 })
 export class Entrenamientos implements OnInit {
+  private readonly route = inject(ActivatedRoute); 
+  private readonly router = inject(Router);
   private readonly entrenamientoService = inject(EntrenamientoService);
+
   readonly cargando = this.entrenamientoService.cargando;
 
-  private readonly filtroTexto = signal('');
-  private readonly filtroCategoria = signal('');
+  // Valores iniciales leídos de la URL (deep-linking)
+  readonly filtroInicial = {
+    text: this.route.snapshot.queryParamMap.get('q') ?? '',
+    categoria: this.route.snapshot.queryParamMap.get('categoria') ?? '',
+  };
+
+  // Los signals parten de lo que diga la URL
+  private readonly filtroTexto = signal(this.filtroInicial.text);
+  private readonly filtroCategoria = signal(this.filtroInicial.categoria);
 
   readonly entrenamientos = computed(() => {
     const texto = this.filtroTexto().trim().toLowerCase();
@@ -33,8 +43,6 @@ export class Entrenamientos implements OnInit {
     });
   });
 
-  readonly seleccionado = signal<Entrenamiento | null>(null);
-
   ngOnInit(): void {
     this.entrenamientoService.cargar();
   }
@@ -42,12 +50,25 @@ export class Entrenamientos implements OnInit {
   applyFilter(filtro: FiltroEntrenamientos): void {
     this.filtroTexto.set(filtro.text);
     this.filtroCategoria.set(filtro.categoria);
+    this.sincronizarUrl(filtro); 
   }
 
   resetFilter(): void {
     this.filtroTexto.set('');
     this.filtroCategoria.set('');
-    this.seleccionado.set(null);
+    this.sincronizarUrl({ text: '', categoria: '' }); 
+  }
+
+  //Escribe la búsqueda en la URL como queryParams
+  private sincronizarUrl(filtro: FiltroEntrenamientos): void {
+    this.router.navigate([], {
+      queryParams: {
+        // Pasar null ELIMINA el parámetro de la URL (no deja ?q= vacío)
+        q: filtro.text || null,
+        categoria: filtro.categoria || null,
+      },
+      replaceUrl: true, // el filtro no ensucia el historial del navegador
+    });
   }
 
   crearPrueba(): void {

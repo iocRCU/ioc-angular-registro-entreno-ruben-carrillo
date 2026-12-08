@@ -7,12 +7,10 @@
   <!-- Listado con @for -->
   @if (entrenamientos.length > 0) {
     @for (entrenamiento of entrenamientos; track entrenamiento.id) {
-      <div 
+      <a 
         class="list-item"
-        (click)="select(entrenamiento)"
-        tabindex="0"
-        role="button"
-        (keydown.enter)="select(entrenamiento)"
+        [routerLink]="['/entrenamientos', entrenamiento.id]"
+        [queryParams]="queryParams()"
       >
         <h3>{{ entrenamiento.titulo }}</h3>
         <p>{{ entrenamiento.descripcion }}</p>
@@ -20,7 +18,7 @@
           <app-tag-badge [categoria]="entrenamiento.categoria" />
           <small>{{ entrenamiento.fecha | formattedDate }}</small>
         </div>
-      </div>
+      </a>
     }
   } @else {
     <div class="empty-state" role="alert">

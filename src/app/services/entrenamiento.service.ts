@@ -95,6 +95,11 @@ export class EntrenamientoService {
       .pipe(map((lista) => lista.length > 0));
   }
 
-
+  /** Se obtiene un entrenamiento concreto por su id (GET /entrenamientos/:id). */
+  porId(id: number): Observable<Entrenamiento> {
+    return this.http
+      .get<EntrenamientoApi>(`${this.apiUrl}/${id}`)
+      .pipe(map(adaptarEntrenamiento));
+  }
 
 }
