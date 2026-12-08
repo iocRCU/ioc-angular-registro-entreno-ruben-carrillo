@@ -2,10 +2,18 @@
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
   <h1>{{ appName }}</h1>
+  <p>App de {{ authorName }}: {{ appPurpose }}</p>
 
-  <p>Ambiente de trabajo creado por {{ authorName }}, cuya finalidad es: {{ appPurpose }}</p>
+  <!-- Navegación principal con indicador de ruta activa -->
+  <nav class="main-nav" aria-label="Navegación principal">
+    <a routerLink="/entrenamientos" routerLinkActive="active">Entrenamientos</a>
+    <a routerLink="/progres" routerLinkActive="active">Progrés</a>
+    <a routerLink="/login" routerLinkActive="active">Login</a>
+  </nav>
 
-  <!-- Banner de error con reintentar -->
+  <!-- Fil d'Ariadna -->
+  <app-breadcrumb />
+
   @if (error(); as mensajeError) {
     <div class="error-banner" role="alert">
       <p>{{ mensajeError }}</p>
@@ -13,41 +21,7 @@
     </div>
   }
 
-  <div class="layout">
-    <div class="sidebar">
-      <!-- NUEVO: indicador de carga -->
-      @if (cargando()) {
-        <p class="loading" role="status">Cargando entrenamientos…</p>
-      }
-
-      <app-filter-form
-        (filterChange)="applyFilter($event)"
-        (resetChange)="resetFilter()"
-      />
-
-      <app-entrenamiento-list
-        [entrenamientos]="entrenamientos()"
-        (selectEntrenamiento)="selectedEntrenamiento.set($event)"
-      />
-
-      <!-- Botón de prueba para el POST -->
-      <button type="button" class="btn-post" (click)="crearPrueba()">
-        Crear entrenamiento de prueba (POST)
-      </button>
-    </div>
-
-    <div class="detail-panel">
-      @if (selectedEntrenamiento(); as seleccionado) {
-        <app-entrenamiento-card [entrenamiento]="seleccionado" />
-      } @else {
-        <p>Selecciona un entrenamiento para ver su detalle</p>
-      }
-    </div>
-  </div>
-
-  <div class="status">Projecte base llest - El hot reload funciona perfectament</div>
+  <main id="main-content">
+    <router-outlet />
+  </main>
 </div>
-
-<main id="main-content">
-  <router-outlet />
-</main>

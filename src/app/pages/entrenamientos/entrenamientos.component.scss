@@ -1,0 +1,43 @@
+
+.layout {
+  display: flex;
+  gap: 20px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    .sidebar, .detail-panel { width: 100%; }
+  }
+}
+
+.sidebar {
+  flex: 1;
+  min-width: 300px;
+}
+
+.detail-panel {
+  flex: 1;
+  min-width: 300px;
+}
+
+.loading {
+  padding: 12px;
+  background-color: #e8f4fd;
+  border-radius: 4px;
+  color: #31708f;
+  margin-bottom: 1rem;
+}
+
+.btn-post {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #6d4aff;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #6d4aff;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #6d4aff;
+    color: white;
+  }
+}

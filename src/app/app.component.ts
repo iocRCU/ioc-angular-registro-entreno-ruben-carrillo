@@ -1,4 +1,4 @@
-import { Component, signal, computed, inject } from '@angular/core';
+/*import { Component, signal, computed, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { EntrenamientoList } from './components/entrenamiento-list/entrenamiento-list.component';
 import { EntrenamientoCard } from './components/entrenamiento-card/entrenamiento-card.component';
@@ -76,5 +76,31 @@ export class App {
       destacado: false
     };
     this.entrenamientoService.crear(nuevo);
+  }
+}*/
+
+import { Component, inject } from '@angular/core';
+import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { Breadcrumb } from './components/breadcrumb/breadcrumb.component';
+import { EntrenamientoService } from './services/entrenamiento.service';
+
+@Component({
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Breadcrumb],
+  selector: 'app-root',
+  styleUrl: './app.component.scss',
+  templateUrl: './app.component.html',
+  standalone: true,
+})
+export class App {
+  appName = 'TTracker';
+  authorName = 'Ruben Carrillo';
+  appPurpose = 'Registro de entrenamientos con sus variantes de ejercicios, cargas y volumen, tiempo, etc.';
+
+  // El banner de error es global 
+  private readonly entrenamientoService = inject(EntrenamientoService);
+  readonly error = this.entrenamientoService.error;
+
+  reintentar(): void {
+    this.entrenamientoService.reintentar();
   }
 }
