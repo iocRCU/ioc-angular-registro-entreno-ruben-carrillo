@@ -1,1 +1,30 @@
-<p>login </p>
+<div class="login-panel">
+  <h2>Accés a TTracker</h2>
+  <p>Secció protegida: cal iniciar sessió per veure el progrés.</p>
+
+  <form (ngSubmit)="entrar()">
+    <label for="usuari">Usuari</label>
+    <input
+      id="usuari"
+      name="usuari"
+      type="text"
+      autocomplete="username"
+      [(ngModel)]="usuariText"
+    />
+
+    <label for="contrasenya">Contrasenya</label>
+    <input
+      id="contrasenya"
+      name="contrasenya"
+      type="password"
+      autocomplete="current-password"
+      [(ngModel)]="contrasenya"
+    />
+
+    <button type="submit">Entrar</button>
+  </form>
+
+  @if (errorLogin(); as missatge) {
+    <p class="error-msg" role="alert">{{ missatge }}</p>
+  }
+</div>

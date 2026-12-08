@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { Entrenamientos } from './pages/entrenamientos/entrenamientos.component';
 import { Detalle } from './pages/detalle/detalle.component';
 import { Login } from './pages/login/login.component';
+import { authGuard } from './guards/auth.guard'; 
 
 export const routes: Routes = [
   // Raíz: redirige al catálogo (pathMatch 'full' = URL exactamente vacía)
@@ -16,6 +17,7 @@ export const routes: Routes = [
     path: 'progres',
     loadChildren: () =>
       import('./pages/progres/progres.routes').then((m) => m.PROGRES_ROUTES),
+    canActivate: [authGuard], // solo accesible con sesión iniciada
   },
 
   // Ruta comodí: cualquier URL desconocida
