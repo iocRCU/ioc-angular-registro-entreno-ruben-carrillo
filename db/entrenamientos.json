@@ -129,6 +129,136 @@
       "duracionMinutos": 30,
       "destacado": false,
       "id": 13
+    },
+    {
+      "titulo": "Entrenamiento de prueba 4:52:15 PM",
+      "descripcion": "Creado desde la interfaz para probar el POST del servicio.",
+      "categoria": "combinado",
+      "fecha": "2026-12-10",
+      "estado": "pendiente",
+      "duracionMinutos": 30,
+      "destacado": false,
+      "id": 14
+    },
+    {
+      "titulo": "Entrenamiento de prueba 4:52:16 PM",
+      "descripcion": "Creado desde la interfaz para probar el POST del servicio.",
+      "categoria": "combinado",
+      "fecha": "2026-12-10",
+      "estado": "pendiente",
+      "duracionMinutos": 30,
+      "destacado": false,
+      "id": 15
+    },
+    {
+      "titulo": "Entrenamiento de prueba 4:52:17 PM",
+      "descripcion": "Creado desde la interfaz para probar el POST del servicio.",
+      "categoria": "combinado",
+      "fecha": "2026-12-10",
+      "estado": "pendiente",
+      "duracionMinutos": 30,
+      "destacado": false,
+      "id": 16
+    },
+    {
+      "titulo": "Entrenamiento de prueba 4:52:17 PM",
+      "descripcion": "Creado desde la interfaz para probar el POST del servicio.",
+      "categoria": "combinado",
+      "fecha": "2026-12-10",
+      "estado": "pendiente",
+      "duracionMinutos": 30,
+      "destacado": false,
+      "id": 17
+    },
+    {
+      "titulo": "Entrenamiento de prueba 4:52:17 PM",
+      "descripcion": "Creado desde la interfaz para probar el POST del servicio.",
+      "categoria": "combinado",
+      "fecha": "2026-12-10",
+      "estado": "pendiente",
+      "duracionMinutos": 30,
+      "destacado": false,
+      "id": 18
+    },
+    {
+      "titulo": "Entrenamiento de prueba 4:52:34 PM",
+      "descripcion": "Creado desde la interfaz para probar el POST del servicio.",
+      "categoria": "combinado",
+      "fecha": "2026-12-10",
+      "estado": "pendiente",
+      "duracionMinutos": 30,
+      "destacado": false,
+      "id": 19
+    },
+    {
+      "titulo": "Entrenamiento de prueba 4:52:34 PM",
+      "descripcion": "Creado desde la interfaz para probar el POST del servicio.",
+      "categoria": "combinado",
+      "fecha": "2026-12-10",
+      "estado": "pendiente",
+      "duracionMinutos": 30,
+      "destacado": false,
+      "id": 20
+    },
+    {
+      "titulo": "Entrenamiento de prueba 4:52:34 PM",
+      "descripcion": "Creado desde la interfaz para probar el POST del servicio.",
+      "categoria": "combinado",
+      "fecha": "2026-12-10",
+      "estado": "pendiente",
+      "duracionMinutos": 30,
+      "destacado": false,
+      "id": 21
+    },
+    {
+      "titulo": "Entrenamiento de prueba 4:52:34 PM",
+      "descripcion": "Creado desde la interfaz para probar el POST del servicio.",
+      "categoria": "combinado",
+      "fecha": "2026-12-10",
+      "estado": "pendiente",
+      "duracionMinutos": 30,
+      "destacado": false,
+      "id": 22
+    },
+    {
+      "titulo": "Entrenamiento de prueba 4:52:35 PM",
+      "descripcion": "Creado desde la interfaz para probar el POST del servicio.",
+      "categoria": "combinado",
+      "fecha": "2026-12-10",
+      "estado": "pendiente",
+      "duracionMinutos": 30,
+      "destacado": false,
+      "id": 23
+    },
+    {
+      "titulo": "Entrenamiento de prueba 4:52:35 PM",
+      "descripcion": "Creado desde la interfaz para probar el POST del servicio.",
+      "categoria": "combinado",
+      "fecha": "2026-12-10",
+      "estado": "pendiente",
+      "duracionMinutos": 30,
+      "destacado": false,
+      "id": 24
+    },
+    {
+      "titulo": "Entrenamiento de prueba 4:52:35 PM",
+      "descripcion": "Creado desde la interfaz para probar el POST del servicio.",
+      "categoria": "combinado",
+      "fecha": "2026-12-10",
+      "estado": "pendiente",
+      "duracionMinutos": 30,
+      "destacado": false,
+      "id": 25
+    },
+    {
+      "titulo": "Entrenamiento de prueba 4:52:37 PM",
+      "descripcion": "Creado desde la interfaz para probar el POST del servicio.",
+      "categoria": "combinado",
+      "fecha": "2026-12-10",
+      "estado": "pendiente",
+      "duracionMinutos": 30,
+      "destacado": false,
+      "id": 26
     }
   ]
 }

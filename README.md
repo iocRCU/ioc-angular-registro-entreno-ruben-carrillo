@@ -55,3 +55,19 @@ npm run build      # build de producción
 - `docs/models.md` — tabla de mapatge API → modelo interno y normalizaciones del adaptador.
 - `docs/serveis.md` — servicio HTTP, signals y flujos con switchMap.
 - `docs/formularis.md` — formulario reactivo, validaciones e historial.
+
+## RA4 — Navegació (branca `ra4-navegacio`)
+
+SPA amb mapa de rutes standalone (`src/app/app.routes.ts`):
+
+- Catàleg (`/entrenamientos`) amb filtres sincronitzats a la URL (`?q=`, `?categoria=`).
+- Detall amb paràmetre (`/entrenamientos/:id`) llegit amb `ActivatedRoute`,
+  pestanyes per queryParams (`?tab=`) i navegació programàtica amb `Router`.
+- Login amb autenticació simulada (signal), guard `CanActivateFn` i `returnUrl`.
+- Secció lazy `/progres` (`loadChildren`) amb preloading `PreloadAllModules` i KPIs.
+- Ruta comodí `**` i fil d'Ariadna reactiu.
+- Optimització: `ChangeDetectionStrategy.OnPush` a tots els components,
+  llista virtualitzada amb Angular CDK i `@defer` al catàleg.
+
+Documentació tècnica: `docs/navegacio.md` (mapa de rutes i carpetes) i
+`docs/rendiment.md` (estratègies d'optimització i build).
