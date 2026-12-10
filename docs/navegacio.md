@@ -12,8 +12,9 @@
 | `**` | — (redirect) | Comodín | Cualquier URL desconocida → `entrenamientos` |
 
 ## Arquitectura de carpetas (folder-per-responsibility)
-
-src/app/ ├── app.component.ts/html/scss → Shell raíz: nav, breadcrumbs, banner de error, <router-outlet> ├── app.config.ts → provideRouter + withPreloading(PreloadAllModules) ├── app.routes.ts → Mapa de rutas standalone (y guard de /progres) ├── pages/ → Componentes de navegación (uno por ruta) │ ├── entrenamientos/ → Catálogo: listado + filtros en URL │ ├── detalle/ → Detalle con :id, pestanas ?tab= │ ├── login/ → Autenticación simulada + returnUrl │ └── progres/ → Sección LAZY: KPIs derivados del servicio │ └── progres.routes.ts → Rutas hijas de la sección lazy ├── components/ → Componentes reutilizables (list, card, filter-form, tag-badge, breadcrumb) ├── services/ → Estado y datos: entrenamiento.service (API), auth.service (sesión) ├── guards/ → auth.guard: CanActivateFn que redirige a /login?returnUrl= ├── models/ → Tipos y adaptadores (API → modelo interno), filtro ├── validators/ → Validador asíncrono del formulario ├── pipes/ → formatted-date └── environments/ → apiUrl de json-server
+``` 
+src/app/ ├── app.component.ts/html/scss → Shell raíz: nav, breadcrumbs, banner de error, <router-outlet> ├── app.config.ts → provideRouter + withPreloading(PreloadAllModules) ├── app.routes.ts → Mapa de rutas standalone (y guard de /progres) ├── pages/ → Componentes de navegación (uno por ruta) │ ├── entrenamientos/ → Catálogo: listado + filtros en URL │ ├── detalle/ → Detalle con :id, pestanas ?tab= │ ├── login/ → Autenticación simulada + returnUrl │ └── progres/ → Sección LAZY: KPIs derivados del servicio │ └── progres.routes.ts → Rutas hijas de la sección lazy ├── components/ → Componentes reutilizables (list, card, filter-form, tag-badge, breadcrumb) ├── services/ → Estado y datos: entrenamiento.service (API), auth.service (sesión) ├── guards/ → auth.guard: CanActivateFn que redirige a /login?returnUrl= ├── models/ → Tipos y adaptadores (API → modelo interno), filtro ├── validators/ → Validador asíncrono del formulario ├── pipes/ → formatted-date └── environments/
+```
 
 
 Criterio: cada carpeta agrupa una responsabilidad. `pages/` solo contiene componentes
