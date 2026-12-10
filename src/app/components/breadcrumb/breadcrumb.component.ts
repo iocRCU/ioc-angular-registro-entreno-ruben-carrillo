@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
@@ -11,6 +11,7 @@ const ETIQUETAS: Record<string, string> = {
 
 @Component({
   imports: [RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-breadcrumb',
   template: `
     <nav aria-label="Fil d'Ariadna">

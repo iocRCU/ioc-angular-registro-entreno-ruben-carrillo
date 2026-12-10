@@ -1,4 +1,4 @@
-import { Component, signal, computed, inject, OnInit } from '@angular/core';
+import { Component, signal, computed, inject, OnInit, ChangeDetectionStrategy  } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'; 
 import { EntrenamientoList } from '../../components/entrenamiento-list/entrenamiento-list.component';
 import { FilterForm } from '../../components/filter-form/filter-form.component';
@@ -12,7 +12,9 @@ import { FiltroEntrenamientos } from '../../models/filtro.model';
   templateUrl: './entrenamientos.component.html',
   styleUrl: './entrenamientos.component.scss',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
+
 export class Entrenamientos implements OnInit {
   private readonly route = inject(ActivatedRoute); 
   private readonly router = inject(Router);

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal, Input, Output, EventEmitter  } from '@angular/core';
+import { Component, OnInit, inject, signal, Input, Output, EventEmitter, ChangeDetectionStrategy  } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { resultadoExisteValidator } from '../../validators/resultado-existe.validator';
 import { EntrenamientoService } from '../../services/entrenamiento.service';
@@ -12,7 +12,8 @@ const HISTORIAL_MAX = 5;
   selector: 'app-filter-form',
   standalone: true,
   templateUrl: './filter-form.component.html',
-  styleUrl: './filter-form.component.scss'
+  styleUrl: './filter-form.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FilterForm implements OnInit {
   private readonly entrenamientoService = inject(EntrenamientoService);

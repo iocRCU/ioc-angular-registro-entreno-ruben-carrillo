@@ -1,18 +1,19 @@
-import { Component, Input, Output, EventEmitter, inject, computed } from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject, computed, ChangeDetectionStrategy  } from '@angular/core';
 import { Entrenamiento } from '../../models/entrenamiento.model';
 import { TagBadge } from '../tag-badge/tag-badge.component';
 import { FormattedDatePipe } from '../../pipes/formatted-date.pipe';
 import { RouterLink } from '@angular/router';
 import { ActivatedRoute } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
-
+import { ScrollingModule } from '@angular/cdk/scrolling';
 
 @Component({
-  imports: [TagBadge, FormattedDatePipe, RouterLink],
+  imports: [TagBadge, FormattedDatePipe, RouterLink, ScrollingModule],
   selector: 'app-entrenamiento-list',
   standalone: true,
   templateUrl: './entrenamiento-list.component.html',
-  styleUrl: './entrenamiento-list.component.scss'
+  styleUrl: './entrenamiento-list.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class EntrenamientoList {
   @Input() entrenamientos: Entrenamiento[] = [];
@@ -42,4 +43,10 @@ readonly queryParams = computed(() => {
   if (categoria) params.categoria = categoria;
   return params;
 });
+
+/** Función de tracking del scroll virtual. */
+  trackById(_index: number, item: Entrenamiento): number {
+    return item.id;
+  }
+
 }

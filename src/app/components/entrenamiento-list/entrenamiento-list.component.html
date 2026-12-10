@@ -1,13 +1,12 @@
 <div class="list-container">
-  <!-- Contador de resultados -->
   <div class="counter" role="status" aria-live="polite">
     {{ count }} resultat{{ count !== 1 ? 's' : '' }}
   </div>
 
-  <!-- Listado con @for -->
   @if (entrenamientos.length > 0) {
-    @for (entrenamiento of entrenamientos; track entrenamiento.id) {
-      <a 
+    <cdk-virtual-scroll-viewport [itemSize]="120" minBufferPx="300" maxBufferPx="600" class="lista-viewport">
+      <a
+        *cdkVirtualFor="let entrenamiento of entrenamientos; trackById: trackById"
         class="list-item"
         [routerLink]="['/entrenamientos', entrenamiento.id]"
         [queryParams]="queryParams()"
@@ -19,7 +18,7 @@
           <small>{{ entrenamiento.fecha | formattedDate }}</small>
         </div>
       </a>
-    }
+    </cdk-virtual-scroll-viewport>
   } @else {
     <div class="empty-state" role="alert">
       <p>No s'han trobat entrenaments amb els filtres aplicats.</p>

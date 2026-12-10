@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy  } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { EntrenamientoCard } from '../../components/entrenamiento-card/entrenamiento-card.component';
 import { EntrenamientoService } from '../../services/entrenamiento.service';
@@ -13,6 +13,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
   templateUrl: './detalle.component.html',
   styleUrl: './detalle.component.scss',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class Detalle {
   private readonly route = inject(ActivatedRoute);

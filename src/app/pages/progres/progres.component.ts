@@ -1,9 +1,10 @@
-import { Component, computed, inject, OnInit } from '@angular/core';
+import { Component, computed, inject, OnInit, ChangeDetectionStrategy  } from '@angular/core';
 import { EntrenamientoService } from '../../services/entrenamiento.service';
 
 @Component({
   selector: 'app-progres',
   templateUrl: './progres.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './progres.component.scss',
   standalone: true,
 })

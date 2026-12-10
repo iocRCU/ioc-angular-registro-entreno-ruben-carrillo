@@ -68,3 +68,9 @@
     margin: 4px 0;
   }
 }
+
+.lista-viewport {
+  height: 65vh;      // altura fija: requisito del scroll virtual
+  border: 1px solid #eee;
+  border-radius: 8px;
+}

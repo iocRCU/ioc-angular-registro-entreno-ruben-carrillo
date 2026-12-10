@@ -15,9 +15,16 @@
       [entrenamientos]="entrenamientos()"
     />
 
+    @defer (on interaction; prefetch on idle) {
     <button type="button" class="btn-post" (click)="crearPrueba()">
       Crear entrenamiento de prueba (POST)
     </button>
+    
+    } @placeholder {
+      <p class="defer-hint">Toca aquí per carregar la creació ràpida…</p>
+}
+
+
   </div>
 
 

@@ -79,7 +79,7 @@ export class App {
   }
 }*/
 
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { Breadcrumb } from './components/breadcrumb/breadcrumb.component';
 import { EntrenamientoService } from './services/entrenamiento.service';
@@ -90,7 +90,10 @@ import { EntrenamientoService } from './services/entrenamiento.service';
   styleUrl: './app.component.scss',
   templateUrl: './app.component.html',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
+
+
 export class App {
   appName = 'TTracker';
   authorName = 'Ruben Carrillo';

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy  } from '@angular/core';
 import { Entrenamiento } from '../../models/entrenamiento.model';
 import { TagBadge } from '../tag-badge/tag-badge.component';
 import { FormattedDatePipe } from '../../pipes/formatted-date.pipe';
@@ -8,6 +8,7 @@ import { FormattedDatePipe } from '../../pipes/formatted-date.pipe';
   selector: 'app-entrenamiento-card',
   standalone: true,
   templateUrl: './entrenamiento-card.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './entrenamiento-card.component.scss'
 })
 export class EntrenamientoCard {
